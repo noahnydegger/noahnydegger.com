@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { localePath, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+// Publications will be read from src/data/publications.bib once the first one exists.
+---
+
+<Base title={t(lang, 'publications.title')} section="research">
+  <div class="wrap">
+    <p class="eyebrow"><a href={localePath(lang, '/research')}>{t(lang, 'nav.research')}</a></p>
+    <h1>{t(lang, 'publications.title')}</h1>
+    <p class="empty">{t(lang, 'publications.empty')}</p>
+  </div>
+</Base>
+
+<style>
+  .empty { background: var(--tint); border-radius: var(--radius); padding: 1.1rem 1.3rem; color: var(--ink-soft); }
+</style>

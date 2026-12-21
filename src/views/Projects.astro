@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { getProjects } from '../lib/content';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const projects = await getProjects(lang);
+---
+
+<Base title={t(lang, 'projects.title')} section="research">
+  <div class="wrap">
+    <p class="eyebrow"><a href={localePath(lang, '/research')}>{t(lang, 'nav.research')}</a></p>
+    <h1>{t(lang, 'projects.title')}</h1>
+    <p class="lead">{t(lang, 'projects.intro')}</p>
+    <div class="cards list">
+      {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+    </div>
+  </div>
+</Base>
+
+<style>.list { margin-top: 2rem; }</style>

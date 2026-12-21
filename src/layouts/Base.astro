@@ -1,0 +1,97 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
+import { localePath, neutralPath, langFromPath, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: 'personal' | 'research' | 'blog';
+  /** Path of this page in the other language, if it differs from the default mapping. */
+  altPath?: string | null;
+  noindex?: boolean;
+}
+
+const { title, description, section = 'personal', altPath, noindex = false } = Astro.props;
+const lang: Lang = langFromPath(Astro.url.pathname);
+const other: Lang = lang === 'en' ? 'de' : 'en';
+const neutral = neutralPath(Astro.url.pathname);
+const otherHref = altPath === undefined ? localePath(other, neutral) : altPath;
+const enHref = new URL(lang === 'en' ? Astro.url.pathname : otherHref ?? '/', Astro.site).href;
+const deHref = new URL(lang === 'de' ? Astro.url.pathname : otherHref ?? '/de/', Astro.site).href;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role[lang]}`;
+const desc = description ?? profile.summary[lang];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const personJson = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: 'https://noahnydegger.com',
+  email: `mailto:${profile.email}`,
+  jobTitle: profile.role.en,
+  affiliation: [
+    { '@type': 'Organization', name: 'WSL Swiss Federal Institute for Forest, Snow and Landscape Research' },
+    { '@type': 'CollegeOrUniversity', name: 'University of Basel' },
+  ],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'ETH Zürich' },
+  sameAs: profile.links.map((l) => l.href),
+};
+---
+
+<!doctype html>
+<html lang={lang === 'de' ? 'de-CH' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {otherHref !== null && (
+      <>
+        <link rel="alternate" hreflang="en" href={enHref} />
+        <link rel="alternate" hreflang="de" href={deHref} />
+        <link rel="alternate" hreflang="x-default" href={enHref} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_CH' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href={lang === 'de' ? '/manifest-de.webmanifest' : '/manifest.webmanifest'} />
+    <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141b22" media="(prefers-color-scheme: dark)" />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name} · Blog`} href={lang === 'de' ? '/de/rss.xml' : '/rss.xml'} />
+    <script type="application/ld+json" set:html={JSON.stringify(personJson)} />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-section={section}>
+    <a class="skip" href="#main">{t(lang, 'nav.skip')}</a>
+    <Header lang={lang} otherHref={otherHref} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script is:inline>
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+      }
+    </script>
+  </body>
+</html>

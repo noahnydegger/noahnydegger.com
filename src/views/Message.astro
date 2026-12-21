@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { localePath, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; kind: 'notfound' | 'offline'; }
+const { lang, kind } = Astro.props;
+const title = kind === 'offline' ? t(lang, 'offline.title') : t(lang, 'notfound.title');
+const text = kind === 'offline' ? t(lang, 'offline.text') : t(lang, 'notfound.text');
+---
+
+<Base title={title} noindex altPath={kind === 'offline' ? null : undefined}>
+  <div class="wrap msg">
+    <svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 30 C 20 30, 30 28, 42 26 S 55 6, 62 8 S 74 30, 86 31 S 110 32, 118 32" /></svg>
+    <h1>{title}</h1>
+    <p class="lead">{text}</p>
+    <p><a href={localePath(lang, '/')}>{t(lang, 'notfound.home')} →</a></p>
+  </div>
+</Base>
+
+<style>
+  .msg { padding-top: 3rem; }
+  svg { width: 7rem; margin-bottom: 1.5rem; }
+  path { fill: none; stroke: var(--lake); stroke-width: 2; stroke-linecap: round; }
+</style>

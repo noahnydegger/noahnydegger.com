@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import CvSection from '../components/CvSection.astro';
+import { t, type Lang } from '../i18n/ui';
+import { education, research, professional, skills, languagesSpoken, beyond } from '../data/cv';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+// Set to a path such as '/cv-noah-nydegger.pdf' once a public CV (without address and phone) is in /public.
+const cvPdf: string | null = null;
+
+const story = {
+  en: [
+    "I'm an environmental engineer who became a hydrologist. I studied Environmental Engineering at ETH Zürich, and both my Bachelor's and Master's theses looked at how climate change affects water in Switzerland: groundwater recharge in the Molasse basin, and the discharge of the Rhine. My Master's thesis received the Culmann Prize.",
+    'Along the way I have worked on many sides of water: discharge measurements and soil moisture monitoring at WSL, landslide risk analyses at the Federal Office for the Environment, data workflows at Photrack, and teaching lab and field courses at ETH. Since January 2026 I have also worked as a carpentry assistant, building timber facades.',
+    "In 2016 I spent four weeks at the Weizmann Institute of Science in Rehovot, as part of the International Summer Science Institute. It was my first real taste of research, and the start of a lasting interest in Israel. I came back for six weeks in 2018 and for two weeks in 2024, got to know people there, and have come to really like the people and the culture. How the country manages scarce water, from drip irrigation to water reuse, ties in closely with what I work on today.",
+    'Outside work I am usually outdoors: cycling, cross-country skiing, skiing and snowboarding. For more than ten years I taught skiing at Ski Club Schönried.',
+  ],
+  de: [
+    'Ich bin Umweltingenieur und Hydrologe. Ich habe an der ETH Zürich Umweltingenieurwissenschaften studiert, und sowohl meine Bachelor- als auch meine Masterarbeit untersuchten, wie der Klimawandel das Wasser in der Schweiz verändert: die Grundwasserneubildung im Molassebecken und den Abfluss des Rheins. Meine Masterarbeit wurde mit dem Culmann-Preis ausgezeichnet.',
+    'Unterwegs habe ich Wasser von vielen Seiten kennengelernt: Abflussmessungen und Bodenfeuchte-Monitoring an der WSL, Rutschungs-Risikoanalysen beim Bundesamt für Umwelt, Datenworkflows bei Photrack und als Hilfsassistent in Labor- und Feldkursen an der ETH. Seit Januar 2026 arbeite ich zudem als Zimmereihelfer und baue Holzfassaden.',
+    '2016 verbrachte ich im Rahmen des International Summer Science Institute vier Wochen am Weizmann Institute of Science in Rehovot. Es war mein erster richtiger Einblick in die Forschung und der Anfang eines bleibenden Interesses an Israel. 2018 kam ich für sechs Wochen und 2024 für zwei Wochen zurück, lernte Menschen vor Ort kennen und schätze die Menschen und die Kultur sehr. Wie das Land mit knappem Wasser umgeht, von der Tröpfchenbewässerung bis zur Wiederverwendung von Wasser, hängt eng mit meiner heutigen Arbeit zusammen.',
+    'Neben der Arbeit bin ich meist draussen: auf dem Velo, auf Langlaufski, beim Skifahren und Snowboarden. Über zehn Jahre lang war ich Skilehrer beim Skiclub Schönried.',
+  ],
+}[lang];
+---
+
+<Base title={t(lang, 'about.title')} section="personal">
+  <div class="wrap">
+    <p class="eyebrow">{t(lang, 'nav.about')}</p>
+    <h1>{t(lang, 'about.title')}</h1>
+    <div class="prose">
+      {story.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+    </div>
+
+    <h2 id="cv">{t(lang, 'about.cv')}</h2>
+    {cvPdf && <p><a href={cvPdf} download>{t(lang, 'about.download')} ↓</a></p>}
+
+    <CvSection title={t(lang, 'cv.education')} entries={education} lang={lang} />
+    <CvSection title={t(lang, 'cv.research')} entries={research} lang={lang} />
+    <CvSection title={t(lang, 'cv.professional')} entries={professional} lang={lang} />
+
+    <section class="facts">
+      <div>
+        <h3>{t(lang, 'cv.skills')}</h3>
+        <dl>{skills.map((s) => (<><dt>{s.label[lang]}</dt><dd>{s.items}</dd></>))}</dl>
+      </div>
+      <div>
+        <h3>{t(lang, 'cv.languages')}</h3>
+        <dl>{languagesSpoken.map((s) => (<><dt>{s.label[lang]}</dt><dd>{s.level[lang]}</dd></>))}</dl>
+      </div>
+    </section>
+
+    <CvSection title={t(lang, 'cv.beyond')} entries={beyond} lang={lang} />
+  </div>
+</Base>
+
+<style>
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .facts h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.9rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; margin: 0; font-size: 0.95rem; }
+  dt { color: var(--ink-soft); }
+  dd { margin: 0; }
+  @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } }
+</style>

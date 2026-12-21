@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Hydrograph from '../components/Hydrograph.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostList from '../components/PostList.astro';
+import { profile } from '../data/profile';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { getPosts, getProjects } from '../lib/content';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const projects = (await getProjects(lang)).filter((p) => p.data.status === 'ongoing').slice(0, 2);
+const posts = (await getPosts(lang)).slice(0, 3);
+---
+
+<Base section="personal">
+  <div class="wrap">
+    <section class="intro">
+      <div class="portrait" aria-hidden="true">
+        <!-- Replace with <img src="/noah.jpg" alt=""> once a portrait is added to /public -->
+        <span>NN</span>
+      </div>
+      <div>
+        <p class="eyebrow">{profile.role[lang]}</p>
+        <h1>{profile.name}</h1>
+        <Hydrograph />
+      </div>
+    </section>
+
+    <p class="lead">{profile.summary[lang]}</p>
+    <p class="muted affil">{profile.affiliation[lang]}</p>
+
+    <p class="now"><strong>{t(lang, 'home.now')}:</strong> {profile.now[lang]}</p>
+
+    <p class="quick">
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      {profile.links.slice(0, 3).map((l) => <a href={l.href} rel="me noopener">{l.label}</a>)}
+    </p>
+
+    {projects.length > 0 && (
+      <section class="accent-sage">
+        <h2 class="section-title">{t(lang, 'home.currentProject')}</h2>
+        <div class="cards">
+          {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+        </div>
+        <p class="more"><a href={localePath(lang, '/research')}>{t(lang, 'home.moreResearch')} →</a></p>
+      </section>
+    )}
+
+    {posts.length > 0 && (
+      <section class="accent-lake">
+        <h2 class="section-title">{t(lang, 'home.latestPosts')}</h2>
+        <PostList posts={posts} lang={lang} />
+        <p class="more"><a href={localePath(lang, '/blog')}>{t(lang, 'home.allPosts')} →</a></p>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .intro { display: flex; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+  .intro h1 { margin: 0; }
+  .intro .eyebrow { margin-bottom: 0.25rem; }
+  .portrait {
+    flex: none;
+    width: clamp(5.5rem, 18vw, 7.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, var(--sand-tint), var(--lake-tint));
+    color: var(--lake);
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .affil { font-size: 0.95rem; }
+  .now {
+    background: var(--tint);
+    border-radius: var(--radius);
+    padding: 0.8rem 1.1rem;
+    font-size: 0.97rem;
+  }
+  .now strong { color: var(--accent); }
+  .quick { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.95rem; }
+  .section-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 3rem 0 0.9rem;
+  }
+  .more { margin-top: 0.9rem; font-size: 0.95rem; }
+  @media (max-width: 520px) { .intro { flex-direction: column; align-items: flex-start; gap: 1rem; } }
+</style>

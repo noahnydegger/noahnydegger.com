@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { getProjects } from '../lib/content';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const recent = (await getProjects(lang)).slice(0, 3);
+const intro = {
+  en: [
+    'I study how water moves through Swiss catchments, and how hydrological models can help prepare for floods and droughts. A second focus is water management in agriculture, especially in dry years.',
+    'I work in the Hydrological Forecasts group at WSL in Birmensdorf, as a PhD student of the University of Basel, together with Eawag.',
+  ],
+  de: [
+    'Ich untersuche, wie Wasser durch Schweizer Einzugsgebiete fliesst und wie hydrologische Modelle helfen können, sich auf Hochwasser und Trockenheit vorzubereiten. Ein zweiter Schwerpunkt ist das Wassermanagement in der Landwirtschaft, besonders in trockenen Jahren.',
+    'Ich arbeite in der Gruppe Hydrologische Vorhersagen der WSL in Birmensdorf, als Doktorand der Universität Basel und gemeinsam mit der Eawag.',
+  ],
+}[lang];
+---
+
+<Base title={t(lang, 'research.title')} section="research">
+  <div class="wrap">
+    <p class="eyebrow">{t(lang, 'nav.research')}</p>
+    <h1>{t(lang, 'research.title')}</h1>
+    <div class="prose">
+      {intro.map((p) => <p>{p}</p>)}
+    </div>
+
+    <h2>{t(lang, 'research.recent')}</h2>
+    <div class="cards">
+      {recent.map((p) => <ProjectCard project={p} lang={lang} />)}
+    </div>
+
+    <div class="sub">
+      <a class="card" href={localePath(lang, '/research/projects')}>
+        <h3>{t(lang, 'research.allProjects')} →</h3>
+      </a>
+      <a class="card" href={localePath(lang, '/research/publications')}>
+        <h3>{t(lang, 'research.publications')} →</h3>
+      </a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .sub { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 2.5rem; }
+  .sub .card { background: transparent; border-color: var(--line); }
+  .sub h3 { margin: 0; font-size: 1rem; }
+  @media (max-width: 520px) { .sub { grid-template-columns: 1fr; } }
+</style>

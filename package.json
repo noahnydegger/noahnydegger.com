@@ -1,0 +1,23 @@
+{
+  "name": "noahnydegger.com",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal website of Noah Nydegger, PhD student in hydrology at WSL and the University of Basel.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { findTranslation, slugOf, type Project } from '../lib/content';
+
+interface Props { project: Project; lang: Lang; }
+const { project, lang } = Astro.props;
+const { Content } = await render(project);
+const other = lang === 'en' ? 'de' : 'en';
+const twin = await findTranslation('projects', project.data.translationKey, other);
+const altPath = twin ? localePath(other, `/research/projects/${slugOf(twin)}`) : localePath(other, '/research/projects');
+const { title, summary, status, years, collaborators, links } = project.data;
+---
+
+<Base title={title} description={summary} section="research" altPath={altPath}>
+  <article class="wrap">
+    <p class="eyebrow"><a href={localePath(lang, '/research/projects')}>{t(lang, 'projects.title')}</a></p>
+    <h1>{title}</h1>
+    <p class="meta">
+      <span class="pill">{status === 'ongoing' ? t(lang, 'projects.ongoing') : t(lang, 'projects.finished')}</span>
+      <span>{years}</span>
+    </p>
+    <p class="lead">{summary}</p>
+    <div class="prose"><Content /></div>
+    {collaborators.length > 0 && (
+      <p class="muted small">{collaborators.join(' · ')}</p>
+    )}
+    {links.length > 0 && (
+      <ul class="links">{links.map((l) => <li><a href={l.href}>{l.label} →</a></li>)}</ul>
+    )}
+  </article>
+</Base>
+
+<style>
+  .meta { display: flex; gap: 0.75rem; align-items: center; color: var(--ink-soft); font-size: 0.9rem; }
+  .small { font-size: 0.9rem; margin-top: 2rem; }
+  .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+</style>

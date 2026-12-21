@@ -1,0 +1,55 @@
+---
+import type { CvEntry } from '../data/cv';
+import type { Lang } from '../i18n/ui';
+
+interface Props { title: string; entries: CvEntry[]; lang: Lang; }
+const { title, entries, lang } = Astro.props;
+---
+
+<section class="cv">
+  <h3>{title}</h3>
+  <ol>
+    {entries.map((e) => (
+      <li>
+        <span class="when">{e.when}</span>
+        <div>
+          <strong>{e.title[lang]}</strong>
+          <span class="place">{e.place[lang]}</span>
+          {e.notes && <ul>{e.notes.map((n) => <li>{n[lang]}</li>)}</ul>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .cv { margin-top: 2rem; }
+  h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.9rem; }
+  ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  ol > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.25rem 1rem;
+    padding: 0 0 1.15rem 1.1rem;
+  }
+  ol > li::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0.55em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    transition: background-color var(--fast);
+  }
+  ol > li:hover::before { background: var(--accent); }
+  .when { color: var(--ink-soft); font-size: 0.9rem; font-variant-numeric: tabular-nums; padding-top: 0.1em; }
+  strong { display: block; font-weight: 600; }
+  .place { display: block; color: var(--ink-soft); font-size: 0.95rem; }
+  ul { margin: 0.35rem 0 0; padding-left: 1.1em; font-size: 0.93rem; }
+  ul li { margin-bottom: 0.2rem; }
+  @media (max-width: 560px) { ol > li { grid-template-columns: 1fr; } }
+</style>

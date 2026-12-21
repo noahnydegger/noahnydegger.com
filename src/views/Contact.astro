@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<Base title={t(lang, 'contact.title')} section="personal">
+  <div class="wrap">
+    <p class="eyebrow">{t(lang, 'nav.contact')}</p>
+    <h1>{t(lang, 'contact.title')}</h1>
+    <p class="lead">{t(lang, 'contact.intro')}</p>
+
+    <a class="mail card" href={`mailto:${profile.email}`}>
+      <span class="meta">Email</span>
+      <span class="addr">{profile.email}</span>
+    </a>
+
+    <p>{t(lang, 'contact.openTo')}</p>
+
+    <div class="grid">
+      <section>
+        <h2>{t(lang, 'contact.elsewhere')}</h2>
+        <ul>{profile.links.map((l) => <li><a href={l.href} rel="me noopener">{l.label} →</a></li>)}</ul>
+      </section>
+      <section>
+        <h2>{t(lang, 'contact.office')}</h2>
+        <address>
+          {profile.office.name}<br />
+          {profile.office.street}<br />
+          {profile.office.city}
+        </address>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .mail { margin: 1.5rem 0 2rem; }
+  .addr { display: block; font-size: clamp(1.2rem, 4vw, 1.6rem); font-weight: 600; color: var(--ink); margin-top: 0.2rem; word-break: break-all; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  h2 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 1.5rem 0 0.75rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+  address { font-style: normal; color: var(--ink-soft); font-size: 0.95rem; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; gap: 0; } }
+</style>

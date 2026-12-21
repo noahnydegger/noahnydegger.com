@@ -1,0 +1,14 @@
+---
+import { localePath, t, type Lang } from '../i18n/ui';
+import { slugOf, type Project } from '../lib/content';
+
+interface Props { project: Project; lang: Lang; }
+const { project, lang } = Astro.props;
+const { title, summary, status, years } = project.data;
+---
+
+<a class="card accent-sage" href={localePath(lang, `/research/projects/${slugOf(project)}`)}>
+  <span class="meta">{status === 'ongoing' ? t(lang, 'projects.ongoing') : t(lang, 'projects.finished')} · {years}</span>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+</a>

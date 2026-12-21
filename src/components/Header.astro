@@ -1,0 +1,187 @@
+---
+import { localePath, neutralPath, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; otherHref: string | null; }
+const { lang, otherHref } = Astro.props;
+const current = neutralPath(Astro.url.pathname);
+const items = [
+  { href: '/research', key: 'nav.research' as const },
+  { href: '/about', key: 'nav.about' as const },
+  { href: '/blog', key: 'nav.blog' as const },
+  { href: '/contact', key: 'nav.contact' as const },
+];
+const isActive = (href: string) => current === href || current.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="wrap-wide bar">
+    <a class="brand" href={localePath(lang, '/')} aria-label={t(lang, 'nav.home')}>
+      <span class="mark" aria-hidden="true">N</span>
+      <span class="brand-name">Noah Nydegger</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {items.map((item) => (
+          <li>
+            <a href={localePath(lang, item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {t(lang, item.key)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="tools">
+      {otherHref !== null && (
+        <a class="lang" href={otherHref} hreflang={lang === 'en' ? 'de' : 'en'} lang={lang === 'en' ? 'de' : 'en'} title={t(lang, 'lang.switch')}>
+          <span class:list={['opt', { on: lang === 'en' }]}>EN</span>
+          <span class:list={['opt', { on: lang === 'de' }]}>DE</span>
+        </a>
+      )}
+      <button class="theme" type="button" aria-label={t(lang, 'theme.toggle')} title={t(lang, 'theme.toggle')}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <mask id="moon-mask">
+            <rect x="0" y="0" width="24" height="24" fill="white" />
+            <circle class="moon-cut" cx="24" cy="4" r="7" fill="black" />
+          </mask>
+          <circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)" />
+          <g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="1.5" x2="12" y2="3.5" /><line x1="12" y1="20.5" x2="12" y2="22.5" />
+            <line x1="1.5" y1="12" x2="3.5" y2="12" /><line x1="20.5" y1="12" x2="22.5" y2="12" />
+            <line x1="4.6" y1="4.6" x2="6" y2="6" /><line x1="18" y1="18" x2="19.4" y2="19.4" />
+            <line x1="4.6" y1="19.4" x2="6" y2="18" /><line x1="18" y1="6" x2="19.4" y2="4.6" />
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.querySelector('.site-header .theme');
+    if (!btn) return;
+    const root = document.documentElement;
+    const isDark = () =>
+      root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.75rem;
+    flex-wrap: wrap;
+    padding-block: 0.4rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink);
+    font-weight: 600;
+    background-image: none;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--lake);
+    color: var(--bg);
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    transition: transform var(--fast) var(--ease);
+  }
+  .brand:hover .mark { transform: rotate(-8deg) scale(1.05); }
+  nav { margin-left: auto; }
+  nav ul { list-style: none; display: flex; gap: 0.2rem; margin: 0; padding: 0; }
+  nav a {
+    display: block;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    background-image: none;
+    transition: background-color var(--fast) var(--ease), color var(--fast);
+  }
+  nav a:hover { color: var(--ink); background: var(--surface); }
+  nav a[aria-current='page'] { color: var(--ink); background: var(--tint); }
+  .tools { display: flex; align-items: center; gap: 0.35rem; }
+  .lang {
+    position: relative;
+    display: inline-flex;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.78rem;
+    font-weight: 600;
+    background-image: none;
+  }
+  .lang .opt { position: relative; z-index: 1; padding: 0.15rem 0.5rem; color: var(--ink-soft); transition: color var(--fast); }
+  .lang .opt.on { color: var(--ink); }
+  .lang::before {
+    content: '';
+    position: absolute;
+    top: 0.2rem;
+    bottom: 0.2rem;
+    width: calc(50% - 0.2rem);
+    left: 0.2rem;
+    border-radius: 999px;
+    background: var(--bg);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+    transition: transform 220ms var(--ease);
+  }
+  :global(html[lang='de-CH']) .lang::before { transform: translateX(100%); }
+  .lang:hover::before { transform: translateX(50%); }
+  :global(html[lang='de-CH']) .lang:hover::before { transform: translateX(50%); }
+  .theme {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color var(--fast);
+  }
+  .theme:hover { background: var(--surface); }
+  .theme svg { transition: transform 400ms var(--ease); }
+  .moon-cut { transition: cx 400ms var(--ease), cy 400ms var(--ease); }
+  .sun-core { transition: r 400ms var(--ease); }
+  .rays { transition: opacity 300ms var(--ease), transform 400ms var(--ease); transform-origin: 12px 12px; }
+  :global(:root[data-theme='dark']) .theme svg { transform: rotate(40deg); }
+  :global(:root[data-theme='dark']) .moon-cut { cx: 17; cy: 7; }
+  :global(:root[data-theme='dark']) .sun-core { r: 9; }
+  :global(:root[data-theme='dark']) .rays { opacity: 0; transform: scale(0.5); }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme svg { transform: rotate(40deg); }
+    :global(:root:not([data-theme='light'])) .moon-cut { cx: 17; cy: 7; }
+    :global(:root:not([data-theme='light'])) .sun-core { r: 9; }
+    :global(:root:not([data-theme='light'])) .rays { opacity: 0; transform: scale(0.5); }
+  }
+  @media (max-width: 640px) {
+    .brand-name { display: none; }
+    nav { order: 3; width: 100%; margin-left: 0; }
+    nav ul { justify-content: space-between; }
+    .tools { margin-left: auto; }
+  }
+</style>
