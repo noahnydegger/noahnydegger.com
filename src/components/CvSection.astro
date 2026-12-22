@@ -11,7 +11,7 @@ const { title, entries, lang } = Astro.props;
   <ol>
     {entries.map((e) => (
       <li>
-        <span class="when">{e.when}</span>
+        <span class="when">{typeof e.when === 'string' ? e.when : e.when[lang]}</span>
         <div>
           <strong>{e.title[lang]}</strong>
           <span class="place">{e.place[lang]}</span>

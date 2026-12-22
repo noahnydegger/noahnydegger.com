@@ -3,20 +3,25 @@
 export const profile = {
   name: 'Noah Nydegger',
   email: 'hello@noahnydegger.com',
-  role: { en: 'PhD student in hydrology', de: 'Doktorand in Hydrologie' },
-  affiliation: {
-    en: 'Hydrological Forecasts group, WSL · University of Basel',
-    de: 'Gruppe Hydrologische Vorhersagen, WSL · Universität Basel',
+  role: {
+    en: 'PhD student in hydrology and agricultural water management',
+    de: 'Doktorand in Hydrologie und landwirtschaftlichem Wassermanagement',
   },
-  // One sentence for the home page (first person).
+  // Shown as links below the sentence on the home page.
+  institutions: [
+    { name: { en: 'WSL', de: 'WSL' }, href: { en: 'https://www.wsl.ch/en/', de: 'https://www.wsl.ch/de/' } },
+    { name: { en: 'Eawag', de: 'Eawag' }, href: { en: 'https://www.eawag.ch/en/', de: 'https://www.eawag.ch/de/' } },
+    { name: { en: 'University of Basel', de: 'Universität Basel' }, href: { en: 'https://www.unibas.ch/en', de: 'https://www.unibas.ch/de' } },
+  ],
+  // One sentence for the home page and the research page (first person).
   summary: {
-    en: "I'm a PhD student at WSL and the University of Basel. I use hydrological models to help Switzerland prepare for floods and droughts and to manage water in agriculture.",
-    de: 'Ich bin Doktorand an der WSL und der Universität Basel. Mit hydrologischen Modellen untersuche ich, wie sich die Schweiz auf Hochwasser und Trockenheit vorbereiten und Wasser in der Landwirtschaft nutzen kann.',
+    en: 'I study how water from heavy rain can be held back in the landscape, so that farmers can use it during dry summers.',
+    de: 'Ich untersuche, wie sich Wasser aus Starkregen in der Landschaft zurückhalten lässt, damit es Landwirtinnen und Landwirte in trockenen Sommern nutzen können.',
   },
   // Short "Now" line on the home page. Update it whenever you like.
   now: {
-    en: 'Starting my PhD and setting up my first hydrological model.',
-    de: 'Ich starte ins Doktorat und baue mein erstes hydrologisches Modell auf.',
+    en: 'Starting my PhD and estimating how much water Swiss streams could spare at high flow.',
+    de: 'Ich starte ins Doktorat und schätze ab, wie viel Wasser Schweizer Bäche bei hohem Abfluss abgeben könnten.',
   },
   office: {
     name: 'Swiss Federal Institute for Forest, Snow and Landscape Research WSL',

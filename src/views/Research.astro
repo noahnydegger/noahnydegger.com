@@ -1,22 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { profile } from '../data/profile';
 import { localePath, t, type Lang } from '../i18n/ui';
 import { getProjects } from '../lib/content';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const recent = (await getProjects(lang)).slice(0, 3);
-const intro = {
-  en: [
-    'I study how water moves through Swiss catchments, and how hydrological models can help prepare for floods and droughts. A second focus is water management in agriculture, especially in dry years.',
-    'I work in the Hydrological Forecasts group at WSL in Birmensdorf, as a PhD student of the University of Basel, together with Eawag.',
-  ],
-  de: [
-    'Ich untersuche, wie Wasser durch Schweizer Einzugsgebiete fliesst und wie hydrologische Modelle helfen können, sich auf Hochwasser und Trockenheit vorzubereiten. Ein zweiter Schwerpunkt ist das Wassermanagement in der Landwirtschaft, besonders in trockenen Jahren.',
-    'Ich arbeite in der Gruppe Hydrologische Vorhersagen der WSL in Birmensdorf, als Doktorand der Universität Basel und gemeinsam mit der Eawag.',
-  ],
-}[lang];
+const intro = [
+  profile.summary[lang],
+  {
+    en: "I'm doing a joint PhD at WSL and Eawag, affiliated with the University of Basel. For the first two years I'm based at WSL.",
+    de: 'Ich mache ein gemeinsames Doktorat an der WSL und der Eawag, angegliedert an die Universität Basel. In den ersten zwei Jahren arbeite ich an der WSL.',
+  }[lang],
+];
 ---
 
 <Base title={t(lang, 'research.title')} section="research">

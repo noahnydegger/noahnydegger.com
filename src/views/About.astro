@@ -1,8 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import ramon from '../assets/about/ramon-2018.jpg';
+import oranges from '../assets/about/orange-harvest-2024.jpg';
 import Base from '../layouts/Base.astro';
 import CvSection from '../components/CvSection.astro';
 import { t, type Lang } from '../i18n/ui';
-import { education, research, professional, skills, languagesSpoken, beyond } from '../data/cv';
+import { education, research, professional } from '../data/cv';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -12,17 +15,32 @@ const cvPdf: string | null = null;
 
 const story = {
   en: [
-    "I'm an environmental engineer who became a hydrologist. I studied Environmental Engineering at ETH Zürich, and both my Bachelor's and Master's theses looked at how climate change affects water in Switzerland: groundwater recharge in the Molasse basin, and the discharge of the Rhine. My Master's thesis received the Culmann Prize.",
-    'Along the way I have worked on many sides of water: discharge measurements and soil moisture monitoring at WSL, landslide risk analyses at the Federal Office for the Environment, data workflows at Photrack, and teaching lab and field courses at ETH. Since January 2026 I have also worked as a carpentry assistant, building timber facades.',
-    "In 2016 I spent four weeks at the Weizmann Institute of Science in Rehovot, as part of the International Summer Science Institute. It was my first real taste of research, and the start of a lasting interest in Israel. I came back for six weeks in 2018 and for two weeks in 2024, got to know people there, and have come to really like the people and the culture. How the country manages scarce water, from drip irrigation to water reuse, ties in closely with what I work on today.",
-    'Outside work I am usually outdoors: cycling, cross-country skiing, skiing and snowboarding. For more than ten years I taught skiing at Ski Club Schönried.',
+    "I'm an environmental engineer from ETH Zürich, now doing a PhD in hydrology. During my civilian service at WSL and the Federal Office for the Environment, I gained experience in applied science. Working in carpentry added practical experience of a very different kind.",
+    "Outside work I'm usually on a bike or on skis.",
   ],
   de: [
-    'Ich bin Umweltingenieur und Hydrologe. Ich habe an der ETH Zürich Umweltingenieurwissenschaften studiert, und sowohl meine Bachelor- als auch meine Masterarbeit untersuchten, wie der Klimawandel das Wasser in der Schweiz verändert: die Grundwasserneubildung im Molassebecken und den Abfluss des Rheins. Meine Masterarbeit wurde mit dem Culmann-Preis ausgezeichnet.',
-    'Unterwegs habe ich Wasser von vielen Seiten kennengelernt: Abflussmessungen und Bodenfeuchte-Monitoring an der WSL, Rutschungs-Risikoanalysen beim Bundesamt für Umwelt, Datenworkflows bei Photrack und als Hilfsassistent in Labor- und Feldkursen an der ETH. Seit Januar 2026 arbeite ich zudem als Zimmereihelfer und baue Holzfassaden.',
-    '2016 verbrachte ich im Rahmen des International Summer Science Institute vier Wochen am Weizmann Institute of Science in Rehovot. Es war mein erster richtiger Einblick in die Forschung und der Anfang eines bleibenden Interesses an Israel. 2018 kam ich für sechs Wochen und 2024 für zwei Wochen zurück, lernte Menschen vor Ort kennen und schätze die Menschen und die Kultur sehr. Wie das Land mit knappem Wasser umgeht, von der Tröpfchenbewässerung bis zur Wiederverwendung von Wasser, hängt eng mit meiner heutigen Arbeit zusammen.',
-    'Neben der Arbeit bin ich meist draussen: auf dem Velo, auf Langlaufski, beim Skifahren und Snowboarden. Über zehn Jahre lang war ich Skilehrer beim Skiclub Schönried.',
+    'Ich bin Umweltingenieur von der ETH Zürich und doktoriere heute in Hydrologie. Im Zivildienst an der WSL und beim Bundesamt für Umwelt habe ich Erfahrung in angewandter Forschung gesammelt. Die Arbeit als Zimmereihelfer brachte praktische Erfahrung ganz anderer Art dazu.',
+    'Neben der Arbeit bin ich meist auf dem Velo oder auf Ski unterwegs.',
   ],
+}[lang];
+
+const israel = {
+  en: {
+    text: [
+      'In 2016 I spent four weeks at the Weizmann Institute of Science in Rehovot, my first real taste of research. The country has stayed with me ever since: its culture, its landscapes and, above all, its people. I returned for several weeks in 2018 and 2024, worked in vegetable fields and orange groves, and came home with new friends.',
+      'Few places know as much about farming with little water. I would love to do research there one day and learn from that experience.',
+    ],
+    ramon: { alt: 'Noah with a backpack on the cliff edge above the wide desert floor of Ramon Crater', caption: 'Ramon Crater, 2018' },
+    oranges: { alt: 'Large crates full of oranges between two rows of orange trees', caption: 'Orange harvest, 2024' },
+  },
+  de: {
+    text: [
+      '2016 verbrachte ich vier Wochen am Weizmann Institute of Science in Rehovot, mein erster richtiger Einblick in die Forschung. Seither lässt mich das Land nicht mehr los: seine Kultur, seine Landschaften und vor allem seine Menschen. 2018 und 2024 kehrte ich für mehrere Wochen zurück, arbeitete auf Gemüsefeldern und in Orangenhainen und kam mit neuen Freundschaften nach Hause.',
+      'Kaum ein Land weiss so viel über Landwirtschaft mit wenig Wasser. Ich würde dort eines Tages sehr gerne forschen und von dieser Erfahrung lernen.',
+    ],
+    ramon: { alt: 'Noah mit Rucksack an der Felskante über der weiten Wüstenebene des Ramon-Kraters', caption: 'Ramon-Krater, 2018' },
+    oranges: { alt: 'Grosse Kisten voller Orangen zwischen zwei Reihen von Orangenbäumen', caption: 'Orangenernte, 2024' },
+  },
 }[lang];
 ---
 
@@ -34,33 +52,38 @@ const story = {
       {story.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
     </div>
 
-    <h2 id="cv">{t(lang, 'about.cv')}</h2>
-    {cvPdf && <p><a href={cvPdf} download>{t(lang, 'about.download')} ↓</a></p>}
-
-    <CvSection title={t(lang, 'cv.education')} entries={education} lang={lang} />
-    <CvSection title={t(lang, 'cv.research')} entries={research} lang={lang} />
-    <CvSection title={t(lang, 'cv.professional')} entries={professional} lang={lang} />
-
-    <section class="facts">
-      <div>
-        <h3>{t(lang, 'cv.skills')}</h3>
-        <dl>{skills.map((s) => (<><dt>{s.label[lang]}</dt><dd>{s.items}</dd></>))}</dl>
-      </div>
-      <div>
-        <h3>{t(lang, 'cv.languages')}</h3>
-        <dl>{languagesSpoken.map((s) => (<><dt>{s.label[lang]}</dt><dd>{s.level[lang]}</dd></>))}</dl>
+    <section id="israel">
+      <h2>Israel</h2>
+      <div class="prose">{israel.text.map((p) => <p>{p}</p>)}</div>
+      <div class="photos">
+        <figure class="ramon">
+          <Image src={ramon} alt={israel.ramon.alt} widths={[480, 860, 1200]} sizes="(max-width: 560px) 90vw, 430px" />
+          <figcaption>{israel.ramon.caption}</figcaption>
+        </figure>
+        <figure class="oranges">
+          <Image src={oranges} alt={israel.oranges.alt} widths={[360, 720, 1080]} sizes="(max-width: 560px) 90vw, 240px" />
+          <figcaption>{israel.oranges.caption}</figcaption>
+        </figure>
       </div>
     </section>
 
-    <CvSection title={t(lang, 'cv.beyond')} entries={beyond} lang={lang} />
+    <h2 id="cv">{t(lang, 'about.cv')}</h2>
+    {cvPdf && <p><a href={cvPdf} download>{t(lang, 'about.download')} ↓</a></p>}
+
+    <CvSection title={t(lang, 'cv.research')} entries={research} lang={lang} />
+    <CvSection title={t(lang, 'cv.education')} entries={education} lang={lang} />
+    <CvSection title={t(lang, 'cv.professional')} entries={professional} lang={lang} />
   </div>
 </Base>
 
 <style>
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
-  .facts h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.9rem; }
-  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; margin: 0; font-size: 0.95rem; }
-  dt { color: var(--ink-soft); }
-  dd { margin: 0; }
-  @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } }
+  /* Column widths follow the photo ratios (4:3 and 3:4), so both end up equally tall. */
+  .photos { display: grid; grid-template-columns: 16fr 9fr; gap: 0.9rem; margin-top: 1.5rem; }
+  figure { margin: 0; }
+  .photos img { width: 100%; height: auto; border-radius: 10px; }
+  figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+  @media (max-width: 560px) {
+    .photos { grid-template-columns: 1fr; }
+    .oranges img { aspect-ratio: 1; object-fit: cover; object-position: 50% 80%; }
+  }
 </style>

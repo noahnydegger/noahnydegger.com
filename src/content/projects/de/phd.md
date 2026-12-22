@@ -1,17 +1,11 @@
 ---
-title: Doktoratsprojekt an der WSL
+title: "Integrales Wassermanagement: Synergien zwischen Hochwasserschutz, Bewässerung und Biodiversität"
 lang: de
 translationKey: phd
-summary: Hydrologische Modellierung für Hochwasserschutz, Trockenheitsvorsorge und Wassermanagement in der Landwirtschaft.
+summary: Dieses Projekt betrachtet das Wasser in der Landschaft als Ganzes. Hochwasserschutz, Bewässerung und Biodiversität werden oft getrennt geplant, obwohl sie vom selben Wasser abhängen.
 status: ongoing
 years: 2026 –
 order: 1
-collaborators:
-  - Gruppe Hydrologische Vorhersagen, WSL
-  - Universität Basel
-  - Eawag
 ---
 
-In meinem Doktorat untersuche ich, wie hydrologische Modelle der Schweiz helfen können, sich auf Hochwasser und Trockenheit vorzubereiten, und wie sich Wasser in der Landwirtschaft besser bewirtschaften lässt.
-
-Eine ausführliche Beschreibung der Forschungsfrage, der Methoden und erster Resultate folgt hier bald.
+Betreut von Dr. Massimiliano Zappa ([WSL](https://www.wsl.ch/de/)) und Prof. Dr. Oliver Schilling ([Eawag](https://www.eawag.ch/de/) und [Universität Basel](https://www.unibas.ch/de)).

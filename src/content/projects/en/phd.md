@@ -1,17 +1,11 @@
 ---
-title: PhD project at WSL
+title: "Integrated water management: synergies between flood protection, irrigation and biodiversity"
 lang: en
 translationKey: phd
-summary: Hydrological modelling for flood protection, drought preparedness and water management in agriculture.
+summary: This project looks at water in the landscape as a whole. Flood protection, irrigation and biodiversity are often planned separately, although they depend on the same water.
 status: ongoing
 years: 2026 –
 order: 1
-collaborators:
-  - Hydrological Forecasts group, WSL
-  - University of Basel
-  - Eawag
 ---
 
-My PhD looks at how hydrological models can help Switzerland prepare for floods and droughts, and how water can be managed better in agriculture.
-
-A full description of the research question, methods and first results will follow here soon.
+Supervised by Dr. Massimiliano Zappa ([WSL](https://www.wsl.ch/en/)) and Prof. Dr. Oliver Schilling ([Eawag](https://www.eawag.ch/en/) and [University of Basel](https://www.unibas.ch/en)).
