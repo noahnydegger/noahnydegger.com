@@ -16,9 +16,11 @@ const posts = (await getPosts(lang)).slice(0, 3);
 <Base section="personal">
   <div class="wrap">
     <section class="intro">
-      <div class="portrait" aria-hidden="true">
-        <!-- Replace with <img src="/noah.jpg" alt=""> once a portrait is added to /public -->
-        <span>NN</span>
+      <div class="portrait">
+        <picture>
+          <source srcset="/noah.webp" type="image/webp" />
+          <img src="/noah.jpg" alt={lang === 'de' ? `Porträt von ${profile.name}` : `Portrait of ${profile.name}`} width="480" height="480" fetchpriority="high" />
+        </picture>
       </div>
       <div>
         <p class="eyebrow">{profile.role[lang]}</p>
@@ -75,7 +77,8 @@ const posts = (await getPosts(lang)).slice(0, 3);
     font-size: 2rem;
     box-shadow: inset 0 0 0 1px var(--line);
   }
-  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .portrait picture { display: block; width: 100%; height: 100%; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
   .affil { font-size: 0.95rem; }
   .now {
     background: var(--tint);

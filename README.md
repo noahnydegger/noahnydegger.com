@@ -42,7 +42,7 @@ Same idea in `src/content/projects/en/` and `de/` (see `phd.md`). `status` is `o
 
 ### Portrait
 
-Put a square photo at `public/noah.jpg` and replace the placeholder in `src/views/Home.astro`.
+Replace `public/noah.jpg` (800 x 800) and `public/noah.webp` (480 x 480) with new square photos, keeping the file names.
 
 ## Develop
 
