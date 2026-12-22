@@ -104,7 +104,7 @@ export const ui = {
     'contact.openTo': 'Ich bin offen für Zusammenarbeit und Forschungsaufenthalte im Ausland und würde besonders gern Zeit mit Forschungsgruppen in Israel verbringen, die zu landwirtschaftlichem Wassermanagement arbeiten.',
     'contact.office': 'Büro',
     'contact.elsewhere': 'Online',
-    'footer.made': 'Gemacht in Zürich',
+    'footer.made': 'Made in Zürich',
     'offline.title': 'Sie sind offline',
     'offline.text': 'Diese Seite ist noch nicht auf Ihrem Gerät gespeichert. Bereits besuchte Seiten funktionieren weiterhin. Versuchen Sie es wieder, sobald Sie online sind.',
     'notfound.title': 'Seite nicht gefunden',
