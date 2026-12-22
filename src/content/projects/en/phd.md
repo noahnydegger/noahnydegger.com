@@ -8,4 +8,4 @@ years: 2026 –
 order: 1
 ---
 
-Supervised by Dr. Massimiliano Zappa ([WSL](https://www.wsl.ch/en/)) and Prof. Dr. Oliver Schilling ([Eawag](https://www.eawag.ch/en/) and [University of Basel](https://www.unibas.ch/en)).
+Supervised by Dr. Massimiliano Zappa ([WSL](https://www.wsl.ch/en/staff/zappa/)) and Prof. Dr. Oliver Schilling ([Eawag](https://www.eawag.ch/en/about-us/portrait/organisation/staff/profile/oliver-schilling/show/) and [University of Basel](https://duw.unibas.ch/en/persons/oliver-schilling/)).

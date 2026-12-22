@@ -8,4 +8,4 @@ years: 2026 –
 order: 1
 ---
 
-Betreut von Dr. Massimiliano Zappa ([WSL](https://www.wsl.ch/de/)) und Prof. Dr. Oliver Schilling ([Eawag](https://www.eawag.ch/de/) und [Universität Basel](https://www.unibas.ch/de)).
+Betreut von Dr. Massimiliano Zappa ([WSL](https://www.wsl.ch/de/mitarbeitende/zappa/)) und Prof. Dr. Oliver Schilling ([Eawag](https://www.eawag.ch/de/ueber-uns/portraet/organisation/mitarbeitende/profile/oliver-schilling/show/) und [Universität Basel](https://duw.unibas.ch/de/personen/oliver-schilling/)).
