@@ -5,3 +5,6 @@ dist/
 .env
 .env.*
 .DS_Store
+
+# Private photos: stay on this computer, never pushed to GitHub
+local-images/
