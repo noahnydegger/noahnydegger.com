@@ -16,7 +16,7 @@ export const profile = {
   // One sentence for the home page and the research page (first person).
   summary: {
     en: 'I study how water can be retained in the landscape, so that farmers can use it during dry summers.',
-    de: 'Ich untersuche, wie sich Wasser in der Landschaft speichern lässt, damit es die Landwirtschaft in trockenen Sommern nutzen können.',
+    de: 'Ich untersuche, wie sich Wasser in der Landschaft speichern lässt, damit es die Landwirtschaft in trockenen Sommern nutzen kann.',
   },
   // Short "Now" line on the home page. Update it whenever you like.
   now: {
