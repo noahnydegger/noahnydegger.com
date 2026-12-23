@@ -9,37 +9,97 @@ const { lang } = Astro.props;
 
 <Base title={t(lang, 'contact.title')} section="personal">
   <div class="wrap">
-    <p class="eyebrow">{t(lang, 'nav.contact')}</p>
     <h1>{t(lang, 'contact.title')}</h1>
     <p class="lead">{t(lang, 'contact.intro')}</p>
 
-    <a class="mail card" href={`mailto:${profile.email}`}>
-      <span class="meta">Email</span>
-      <span class="addr">{profile.email}</span>
-    </a>
+    <div class="mail card">
+      <a class="addr" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <button
+        class="copy"
+        type="button"
+        hidden
+        aria-label={t(lang, 'contact.copy')}
+        title={t(lang, 'contact.copy')}
+        data-success={t(lang, 'contact.copied')}
+        data-failure={t(lang, 'contact.copyFailed')}
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" stroke-linecap="round" />
+        </svg>
+      </button>
+      <span class="feedback" role="status"></span>
+    </div>
 
     <p>{t(lang, 'contact.openTo')}</p>
 
     <div class="grid">
       <section>
-        <h2>{t(lang, 'contact.elsewhere')}</h2>
-        <ul>{profile.links.map((l) => <li><a href={l.href} rel="me noopener">{l.label} →</a></li>)}</ul>
+        <h2>{t(lang, 'contact.profiles')}</h2>
+        <ul>{profile.links.map((l) => <li><a href={l.href} rel="me noopener">{l.label} <span aria-hidden="true">↗</span></a></li>)}</ul>
       </section>
       <section>
         <h2>{t(lang, 'contact.office')}</h2>
         <address>
-          {profile.office.name}<br />
+          {profile.office.name[lang]}<br />
           {profile.office.street}<br />
-          {profile.office.city}
+          {profile.office.city}<br />
+          {profile.office.country[lang]}
         </address>
       </section>
     </div>
   </div>
 </Base>
 
+<script is:inline>
+  (() => {
+    const button = document.querySelector('.mail .copy');
+    if (!button || !navigator.clipboard?.writeText) return;
+    const address = document.querySelector('.mail .addr');
+    const feedback = document.querySelector('.mail .feedback');
+    let timer;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(address.textContent.trim());
+        feedback.textContent = button.dataset.success;
+      } catch {
+        feedback.textContent = button.dataset.failure;
+      }
+      timer = setTimeout(() => { feedback.textContent = ''; }, 3000);
+    });
+  })();
+</script>
+
 <style>
-  .mail { margin: 1.5rem 0 2rem; }
-  .addr { display: block; font-size: clamp(1.2rem, 4vw, 1.6rem); font-weight: 600; color: var(--ink); margin-top: 0.2rem; word-break: break-all; }
+  .mail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem 0.85rem 1.4rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .addr { font-size: clamp(1rem, 4.65vw, 1.6rem); font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .copy {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .copy svg { margin: auto; }
+  .copy:hover, .copy:focus-visible { background: var(--bg); }
+  .feedback { position: absolute; top: 100%; right: 0; color: var(--accent); font-size: 0.85rem; }
+  @media (max-width: 430px) {
+    .mail { padding-inline: 0.75rem 0.35rem; gap: 0.25rem; }
+  }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   h2 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 1.5rem 0 0.75rem; }
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }

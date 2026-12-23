@@ -15,7 +15,8 @@ const { title, entries, lang } = Astro.props;
         <div>
           <strong>{e.title[lang]}</strong>
           <span class="place">{e.place[lang]}</span>
-          {e.notes && <ul>{e.notes.map((n) => <li>{n[lang]}</li>)}</ul>}
+          {e.thesis && <p>{e.thesis.label[lang]}: <cite>{e.thesis.title[lang]}</cite></p>}
+          {e.award && <p><strong>{e.award.name[lang]}</strong> {e.award.description[lang]}</p>}
         </div>
       </li>
     ))}
@@ -47,9 +48,8 @@ const { title, entries, lang } = Astro.props;
   }
   ol > li:hover::before { background: var(--accent); }
   .when { color: var(--ink-soft); font-size: 0.9rem; font-variant-numeric: tabular-nums; padding-top: 0.1em; }
-  strong { display: block; font-weight: 600; }
+  strong { font-weight: 600; }
   .place { display: block; color: var(--ink-soft); font-size: 0.95rem; }
-  ul { margin: 0.35rem 0 0; padding-left: 1.1em; font-size: 0.93rem; }
-  ul li { margin-bottom: 0.2rem; }
+  p { margin: 0.35rem 0 0; font-size: 0.93rem; }
   @media (max-width: 560px) { ol > li { grid-template-columns: 1fr; } }
 </style>

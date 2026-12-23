@@ -15,28 +15,30 @@ const cvPdf: string | null = null;
 
 const story = {
   en: [
-    "I'm an environmental engineer from ETH Zürich, now doing a PhD in hydrology. During my civilian service at WSL and the Federal Office for the Environment, I gained experience in applied science. Working in carpentry added practical experience of a very different kind.",
-    "Outside work I'm usually on a bike or on skis.",
+    "I'm an environmental engineer from ETH Zürich, now doing a PhD in hydrology. I have always been curious about how the world around me works. I am particularly fascinated by the interactions between climate, water and the natural environment. I enjoy programming and solving technical problems, and my PhD allows me to combine these interests in the field of agricultural water management.",
+    'During my studies, I explored the effects of climate change on river discharge and groundwater recharge. My civilian service at WSL and the Federal Office for the Environment gave me experience in applied research, from field measurements to nationwide data analyses. Working in carpentry taught me to approach practical problems from a different perspective.',
+    "I grew up in Gstaad in the Bernese Oberland with my three brothers. Sport has always been a big part of my life. In summer, you'll usually find me on my bike, and in winter, on skis.",
   ],
   de: [
-    'Ich bin Umweltingenieur von der ETH Zürich und doktoriere heute in Hydrologie. Im Zivildienst an der WSL und beim Bundesamt für Umwelt habe ich Erfahrung in angewandter Forschung gesammelt. Die Arbeit als Zimmereihelfer brachte praktische Erfahrung ganz anderer Art dazu.',
-    'Neben der Arbeit bin ich meist auf dem Velo oder auf Ski unterwegs.',
+    'Ich bin Umweltingenieur von der ETH Zürich und doktoriere heute in Hydrologie. Schon immer wollte ich verstehen, wie die Welt um mich herum funktioniert. Besonders faszinieren mich die Wechselwirkungen zwischen Klima, Wasser und Umwelt. Ich programmiere gerne und löse technische Probleme. In meinem Doktorat kann ich diese Interessen im Bereich des landwirtschaftlichen Wassermanagements verbinden.',
+    'Während meines Studiums beschäftigte ich mich mit den Auswirkungen des Klimawandels auf den Abfluss von Flüssen und die Grundwasserneubildung. Im Zivildienst an der WSL und beim Bundesamt für Umwelt sammelte ich Erfahrungen in der angewandten Forschung, von Messungen im Feld bis hin zu schweizweiten Datenanalysen. Die Arbeit in der Zimmerei hat mir einen anderen Blick auf die Lösung praktischer Probleme eröffnet.',
+    'Zusammen mit meinen drei Brüdern bin ich in Gstaad im Berner Oberland aufgewachsen. Sport war schon immer ein wichtiger Teil meines Lebens. Im Sommer bin ich meistens auf dem Velo unterwegs, im Winter auf den Ski.',
   ],
 }[lang];
 
 const israel = {
   en: {
     text: [
-      'In 2016 I spent four weeks at the Weizmann Institute of Science in Rehovot, my first real taste of research. The country has stayed with me ever since: its culture, its landscapes and, above all, its people. I returned for several weeks in 2018 and 2024, worked in vegetable fields and orange groves, and came home with new friends.',
-      'Few places know as much about farming with little water. I would love to do research there one day and learn from that experience.',
+      'In 2016, I spent four weeks at the Weizmann Institute of Science in Rehovot, my first real taste of research. The country has stayed with me ever since, with its culture, its landscapes and, above all, its people. I returned for several weeks in 2018 and 2024, worked in vegetable fields and orange groves, and came home with new friends.',
+      'Israel has a long history of farming with limited water resources. I would love to do research there one day and learn from that experience.',
     ],
     ramon: { alt: 'Noah with a backpack on the cliff edge above the wide desert floor of Ramon Crater', caption: 'Ramon Crater, 2018' },
     oranges: { alt: 'Large crates full of oranges between two rows of orange trees', caption: 'Orange harvest, 2024' },
   },
   de: {
     text: [
-      '2016 verbrachte ich vier Wochen am Weizmann Institute of Science in Rehovot, mein erster richtiger Einblick in die Forschung. Seither lässt mich das Land nicht mehr los: seine Kultur, seine Landschaften und vor allem seine Menschen. 2018 und 2024 kehrte ich für mehrere Wochen zurück, arbeitete auf Gemüsefeldern und in Orangenhainen und kam mit neuen Freundschaften nach Hause.',
-      'Kaum ein Land weiss so viel über Landwirtschaft mit wenig Wasser. Ich würde dort eines Tages sehr gerne forschen und von dieser Erfahrung lernen.',
+      '2016 verbrachte ich vier Wochen am Weizmann Institute of Science in Rehovot, mein erster richtiger Einblick in die Forschung. Seither lässt mich das Land mit seiner Kultur, seinen Landschaften und vor allem seinen Menschen nicht mehr los. 2018 und 2024 kehrte ich für mehrere Wochen zurück, arbeitete auf Gemüsefeldern und in Orangenhainen und kam mit neuen Freundschaften nach Hause.',
+      'In Israel hat die Landwirtschaft mit begrenzten Wasserressourcen eine lange Tradition. Ich würde dort eines Tages sehr gerne forschen und von dieser Erfahrung lernen.',
     ],
     ramon: { alt: 'Noah mit Rucksack an der Felskante über der weiten Wüstenebene des Ramon-Kraters', caption: 'Ramon-Krater, 2018' },
     oranges: { alt: 'Grosse Kisten voller Orangen zwischen zwei Reihen von Orangenbäumen', caption: 'Orangenernte, 2024' },
@@ -46,7 +48,6 @@ const israel = {
 
 <Base title={t(lang, 'about.title')} section="personal">
   <div class="wrap">
-    <p class="eyebrow">{t(lang, 'nav.about')}</p>
     <h1>{t(lang, 'about.title')}</h1>
     <div class="prose">
       {story.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}

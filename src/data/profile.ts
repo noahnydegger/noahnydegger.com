@@ -13,7 +13,7 @@ export const profile = {
     { name: { en: 'Eawag', de: 'Eawag' }, href: { en: 'https://www.eawag.ch/en/', de: 'https://www.eawag.ch/de/' } },
     { name: { en: 'University of Basel', de: 'Universität Basel' }, href: { en: 'https://www.unibas.ch/en', de: 'https://www.unibas.ch/de' } },
   ],
-  // One sentence for the home page and the research page (first person).
+  // One sentence for the home page and default page description (first person).
   summary: {
     en: 'I study how water can be retained in the landscape, so that farmers can use it during dry summers.',
     de: 'Ich untersuche, wie sich Wasser in der Landschaft speichern lässt, damit es die Landwirtschaft in trockenen Sommern nutzen kann.',
@@ -24,9 +24,13 @@ export const profile = {
     de: 'Beurteilung wie viel Wasser Schweizer Bäche bei hohem Abfluss abgeben könnten.',
   },
   office: {
-    name: 'Swiss Federal Institute for Forest, Snow and Landscape Research WSL',
+    name: {
+      en: 'Swiss Federal Institute for Forest, Snow and Landscape Research WSL',
+      de: 'Eidgenössische Forschungsanstalt für Wald, Schnee und Landschaft WSL',
+    },
     street: 'Zürcherstrasse 111',
     city: '8903 Birmensdorf',
+    country: { en: 'Switzerland', de: 'Schweiz' },
   },
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/noahnydegger/' },

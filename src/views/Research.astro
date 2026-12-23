@@ -1,25 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { profile } from '../data/profile';
 import { localePath, t, type Lang } from '../i18n/ui';
 import { getProjects } from '../lib/content';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const recent = (await getProjects(lang)).slice(0, 3);
-const intro = [
-  profile.summary[lang],
-  {
-    en: "I'm doing a joint PhD at WSL and Eawag, affiliated with the University of Basel. For the first two years I'm based at WSL.",
-    de: 'Ich mache ein gemeinsames Doktorat an der WSL und der Eawag, angegliedert an die Universität Basel. In den ersten zwei Jahren arbeite ich an der WSL.',
-  }[lang],
-];
+const intro = {
+  en: [
+    'In October 2026, I started a joint PhD in hydrology at WSL and Eawag, affiliated with the University of Basel. For the first two years, I am based at WSL.',
+    'My research focuses on water management in agriculture. I study how water from rivers and streams can be stored locally during periods of high flow and used for irrigation during dry periods. My work is part of a broader research project exploring synergies between flood protection, irrigation and biodiversity.',
+  ],
+  de: [
+    'Im Oktober 2026 habe ich meinen Joint PhD in Hydrologie an der WSL und der Eawag begonnen. Mein Doktorat ist an die Universität Basel angegliedert. In den ersten beiden Jahren arbeite ich an der WSL.',
+    'Meine Forschung befasst sich mit dem Wassermanagement in der Landwirtschaft. Ich untersuche, wie sich Wasser aus Bächen und Flüssen bei hohen Abflüssen lokal speichern und in Trockenperioden für die Bewässerung nutzen lässt. Meine Arbeit ist Teil eines übergeordneten Forschungsprojekts, das Synergien zwischen Hochwasserschutz, Bewässerung und Biodiversität untersucht.',
+  ],
+}[lang];
 ---
 
 <Base title={t(lang, 'research.title')} section="research">
   <div class="wrap">
-    <p class="eyebrow">{t(lang, 'nav.research')}</p>
     <h1>{t(lang, 'research.title')}</h1>
     <div class="prose">
       {intro.map((p) => <p>{p}</p>)}

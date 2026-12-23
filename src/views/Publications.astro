@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { localePath, t, type Lang } from '../i18n/ui';
+import { t, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -9,7 +9,6 @@ const { lang } = Astro.props;
 
 <Base title={t(lang, 'publications.title')} section="research">
   <div class="wrap">
-    <p class="eyebrow"><a href={localePath(lang, '/research')}>{t(lang, 'nav.research')}</a></p>
     <h1>{t(lang, 'publications.title')}</h1>
     <p class="empty">{t(lang, 'publications.empty')}</p>
   </div>
