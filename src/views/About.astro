@@ -15,13 +15,15 @@ const cvPdf: string | null = null;
 
 const story = {
   en: [
-    "I'm an environmental engineer from ETH Zürich, now doing a PhD in hydrology. I have always been curious about how the world around me works. I am particularly fascinated by the interactions between climate, water and the natural environment. I enjoy programming and solving technical problems, and my PhD allows me to combine these interests in the field of agricultural water management.",
-    'During my studies, I explored the effects of climate change on river discharge and groundwater recharge. My civilian service at WSL and the Federal Office for the Environment gave me experience in applied research, from field measurements to nationwide data analyses. Working in carpentry taught me to approach practical problems from a different perspective.',
+    "I'm an environmental engineer from ETH Zürich, currently pursuing a PhD in hydrology. I've always been curious about how the world around me works, particularly how climate, water and the natural environment interact.",
+    'During my studies, I explored the effects of climate change on river discharge and groundwater recharge. My civilian service at WSL and the Federal Office for the Environment gave me experience in applied research, from field measurements to nationwide data analyses.',
+    'Alongside programming and solving technical problems, I also enjoy working with my hands. During high school, I worked as a landscape gardener. More recently, I spent several months working on construction sites as a carpentry assistant.',
     "I grew up in Gstaad in the Bernese Oberland with my three brothers. Sport has always been a big part of my life. In summer, you'll usually find me on my bike, and in winter, on skis.",
   ],
   de: [
-    'Ich bin Umweltingenieur von der ETH Zürich und doktoriere heute in Hydrologie. Schon immer wollte ich verstehen, wie die Welt um mich herum funktioniert. Besonders faszinieren mich die Wechselwirkungen zwischen Klima, Wasser und Umwelt. Ich programmiere gerne und löse technische Probleme. In meinem Doktorat kann ich diese Interessen im Bereich des landwirtschaftlichen Wassermanagements verbinden.',
-    'Während meines Studiums beschäftigte ich mich mit den Auswirkungen des Klimawandels auf den Abfluss von Flüssen und die Grundwasserneubildung. Im Zivildienst an der WSL und beim Bundesamt für Umwelt sammelte ich Erfahrungen in der angewandten Forschung, von Messungen im Feld bis hin zu schweizweiten Datenanalysen. Die Arbeit in der Zimmerei hat mir einen anderen Blick auf die Lösung praktischer Probleme eröffnet.',
+    'Ich habe an der ETH Zürich Umweltingenieurwissenschaften studiert und doktoriere jetzt in Hydrologie. Mich hat schon immer interessiert, wie die Natur funktioniert. Besonders faszinieren mich die Zusammenhänge zwischen Klima, Wasser und der Landschaft.',
+    'Während meines Studiums beschäftigte ich mich mit den Auswirkungen des Klimawandels auf den Abfluss von Flüssen und die Grundwasserneubildung. Im Zivildienst an der WSL und beim Bundesamt für Umwelt sammelte ich Erfahrungen in der angewandten Forschung, von Messungen im Feld bis hin zu schweizweiten Datenanalysen.',
+    'Neben dem Programmieren und dem Lösen technischer Probleme schätze ich auch die körperliche Arbeit. Während des Gymnasiums arbeitete ich als Landschaftsgärtner und zuletzt mehrere Monate auf der Baustelle im Holzbau.',
     'Zusammen mit meinen drei Brüdern bin ich in Gstaad im Berner Oberland aufgewachsen. Sport war schon immer ein wichtiger Teil meines Lebens. Im Sommer bin ich meistens auf dem Velo unterwegs, im Winter auf den Ski.',
   ],
 }[lang];
@@ -84,6 +86,7 @@ const israel = {
   .photos img { width: 100%; height: auto; border-radius: 10px; }
   figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
   @media (max-width: 560px) {
+    .lead:lang(de) { hyphens: auto; overflow-wrap: anywhere; }
     .photos { grid-template-columns: 1fr; }
     .oranges img { aspect-ratio: 1; object-fit: cover; object-position: 50% 80%; }
   }

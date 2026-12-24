@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import { localePath, t, type Lang } from '../i18n/ui';
+import { t, type Lang } from '../i18n/ui';
 import { getPosts } from '../lib/content';
 
 interface Props { lang: Lang; }
@@ -31,13 +31,6 @@ const tabs = [
     <div class="list" id="posts">
       <PostList posts={posts} lang={lang} />
     </div>
-    <a class="rss" href={localePath(lang, '/rss.xml')} type="application/rss+xml">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <circle cx="3" cy="13" r="1.5" fill="currentColor" />
-        <path d="M2 8a6 6 0 0 1 6 6M2 3a11 11 0 0 1 11 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-      </svg>
-      {t(lang, 'blog.rss')}
-    </a>
   </div>
 </Base>
 
@@ -81,5 +74,4 @@ const tabs = [
   .tabs button:hover { color: var(--ink); }
   .tabs button[aria-selected='true'] { background: var(--bg); color: var(--accent); font-weight: 600; box-shadow: 0 1px 3px rgb(0 0 0 / 0.1); }
   .list { margin-top: 0.5rem; }
-  .rss { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1.5rem; font-size: 0.9rem; }
 </style>

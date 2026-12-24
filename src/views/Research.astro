@@ -6,16 +6,28 @@ import { getProjects } from '../lib/content';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
-const recent = (await getProjects(lang)).slice(0, 3);
+const current = (await getProjects(lang)).filter((project) => project.data.status === 'ongoing');
 const intro = {
   en: [
-    'In October 2026, I started a joint PhD in hydrology at WSL and Eawag, affiliated with the University of Basel. For the first two years, I am based at WSL.',
+    'In October 2026, I started a joint PhD between WSL and Eawag. I am affiliated with the University of Basel and based at WSL for the first two years.',
     'My research focuses on water management in agriculture. I study how water from rivers and streams can be stored locally during periods of high flow and used for irrigation during dry periods. My work is part of a broader research project exploring synergies between flood protection, irrigation and biodiversity.',
   ],
   de: [
-    'Im Oktober 2026 habe ich meinen Joint PhD in Hydrologie an der WSL und der Eawag begonnen. Mein Doktorat ist an die Universität Basel angegliedert. In den ersten beiden Jahren arbeite ich an der WSL.',
+    'Im Oktober 2026 habe ich einen Joint PhD zwischen der WSL und der Eawag begonnen. Mein Doktorat ist an die Universität Basel angegliedert. In den ersten beiden Jahren arbeite ich an der WSL.',
     'Meine Forschung befasst sich mit dem Wassermanagement in der Landwirtschaft. Ich untersuche, wie sich Wasser aus Bächen und Flüssen bei hohen Abflüssen lokal speichern und in Trockenperioden für die Bewässerung nutzen lässt. Meine Arbeit ist Teil eines übergeordneten Forschungsprojekts, das Synergien zwischen Hochwasserschutz, Bewässerung und Biodiversität untersucht.',
   ],
+}[lang];
+const staffLinks = {
+  en: {
+    wsl: 'https://www.wsl.ch/en/staff/zappa/',
+    eawag: 'https://www.eawag.ch/en/about-us/portrait/organisation/staff/profile/oliver-schilling/show/',
+    basel: 'https://duw.unibas.ch/en/persons/oliver-schilling/',
+  },
+  de: {
+    wsl: 'https://www.wsl.ch/de/mitarbeitende/zappa/',
+    eawag: 'https://www.eawag.ch/de/ueber-uns/portraet/organisation/mitarbeitende/profile/oliver-schilling/show/',
+    basel: 'https://duw.unibas.ch/de/personen/oliver-schilling/',
+  },
 }[lang];
 ---
 
@@ -26,10 +38,28 @@ const intro = {
       {intro.map((p) => <p>{p}</p>)}
     </div>
 
-    <h2>{t(lang, 'research.recent')}</h2>
-    <div class="cards">
-      {recent.map((p) => <ProjectCard project={p} lang={lang} />)}
-    </div>
+    <section class="supervisors">
+      <h2>{t(lang, 'research.supervisors')}</h2>
+      <ul>
+        <li>Dr. Massimiliano Zappa <span><a href={staffLinks.wsl}>WSL ↗</a></span></li>
+        <li>
+          Prof. Dr. Oliver Schilling
+          <span>
+            <a href={staffLinks.eawag}>Eawag ↗</a> ·
+            <a href={staffLinks.basel}>{lang === 'de' ? 'Universität Basel' : 'University of Basel'} ↗</a>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    {current.length > 0 && (
+      <section>
+        <h2>{t(lang, 'research.current')}</h2>
+        <div class="cards">
+          {current.map((p) => <ProjectCard project={p} lang={lang} />)}
+        </div>
+      </section>
+    )}
 
     <div class="sub">
       <a class="card" href={localePath(lang, '/research/projects')}>
@@ -43,6 +73,16 @@ const intro = {
 </Base>
 
 <style>
+  .supervisors { margin-top: 2rem; }
+  .supervisors h2 { margin: 0 0 0.75rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .supervisors ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .supervisors li { display: grid; grid-template-columns: 14.5rem 1fr; align-items: baseline; }
+  .supervisors span { color: var(--ink-soft); font-size: 0.9rem; }
+  .supervisors a { white-space: nowrap; }
+  @media (max-width: 560px) {
+    .supervisors li { grid-template-columns: 1fr; }
+    .supervisors ul { gap: 0.75rem; }
+  }
   .sub { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 2.5rem; }
   .sub .card { background: transparent; border-color: var(--line); }
   .sub h3 { margin: 0; font-size: 1rem; }

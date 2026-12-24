@@ -4,8 +4,8 @@ export const profile = {
   name: 'Noah Nydegger',
   email: 'hello@noahnydegger.com',
   role: {
-    en: 'PhD student in hydrology and agricultural water management',
-    de: 'Doktorand in Hydrologie und landwirtschaftlichem Wassermanagement',
+    en: 'Doctoral researcher in hydrology',
+    de: 'Doktorand in Hydrologie',
   },
   // Shown as links below the sentence on the home page.
   institutions: [
@@ -15,13 +15,13 @@ export const profile = {
   ],
   // One sentence for the home page and default page description (first person).
   summary: {
-    en: 'I study how water can be retained in the landscape, so that farmers can use it during dry summers.',
-    de: 'Ich untersuche, wie sich Wasser in der Landschaft speichern lässt, damit es die Landwirtschaft in trockenen Sommern nutzen kann.',
+    en: 'I study how water from rivers and streams can be stored during wet periods to support agriculture during dry summers.',
+    de: 'Ich untersuche, wie sich Wasser aus Bächen und Flüssen in niederschlagsreichen Zeiten speichern und in trockenen Sommern für die Landwirtschaft nutzen lässt.',
   },
-  // Short "Now" line on the home page. Update it whenever you like.
+  // Short "Currently" line on the home page. Update it whenever you like.
   now: {
-    en: 'Estimating how much water Swiss streams could spare at high flows.',
-    de: 'Beurteilung wie viel Wasser Schweizer Bäche bei hohem Abfluss abgeben könnten.',
+    en: 'Investigating the potential for water storage during high flows in Swiss rivers and streams.',
+    de: 'Untersuchung des Wasserspeicherpotenzials bei hohen Abflüssen in Schweizer Fliessgewässern.',
   },
   office: {
     name: {

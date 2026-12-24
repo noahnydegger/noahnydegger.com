@@ -2,7 +2,7 @@
 
 [English](https://noahnydegger.com/) · [Deutsch](https://noahnydegger.com/de/) · [Research](https://noahnydegger.com/research/) · [Blog](https://noahnydegger.com/blog/)
 
-This is the source for my personal website. I’m Noah Nydegger, a PhD student in hydrology and agricultural water management at WSL and Eawag, affiliated with the University of Basel. I use the site to share my research, CV and notes from my PhD.
+This is the source for my personal website. I’m Noah Nydegger, a doctoral researcher in hydrology at WSL and Eawag, affiliated with the University of Basel. I use the site to share my research, CV and notes from my PhD.
 
 [Astro](https://astro.build/) builds the English and German pages from shared templates and Markdown files. A Cloudflare Worker serves the static files in `dist/`.
 
@@ -21,7 +21,7 @@ Open [localhost:4321](http://localhost:4321/) for English or [localhost:4321/de/
 
 | To change | Edit |
 | --- | --- |
-| Homepage introduction, “Now” line, affiliations, profiles and office address | [profile.ts](src/data/profile.ts) |
+| Homepage introduction, “Currently” line, affiliations, profiles and office address | [profile.ts](src/data/profile.ts) |
 | About and Israel sections | [About.astro](src/views/About.astro) |
 | CV entries, theses and awards | [cv.ts](src/data/cv.ts) |
 | Research introduction | [Research.astro](src/views/Research.astro) |

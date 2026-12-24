@@ -34,9 +34,10 @@ const personJson = {
   url: 'https://noahnydegger.com',
   image: 'https://noahnydegger.com/noah.jpg',
   email: `mailto:${profile.email}`,
-  jobTitle: profile.role.en,
+  jobTitle: profile.role[lang],
   affiliation: [
     { '@type': 'Organization', name: 'WSL Swiss Federal Institute for Forest, Snow and Landscape Research' },
+    { '@type': 'Organization', name: 'Eawag' },
     { '@type': 'CollegeOrUniversity', name: 'University of Basel' },
   ],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'ETH Zürich' },
@@ -64,7 +65,7 @@ const personJson = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image" content={new URL(lang === 'de' ? '/og-de.png' : '/og.png', Astro.site).href} />
     <meta property="og:locale" content={lang === 'de' ? 'de_CH' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

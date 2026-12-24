@@ -15,5 +15,3 @@ Floods, droughts and biodiversity loss pose major challenges for Swiss agricultu
 ## Hydrological modelling
 
 I use DROP (Deep Runoff Prediction and Propagation), a deep learning model for simulating streamflow, to investigate the potential for water retention across Switzerland.
-
-Supervised by Dr. Massimiliano Zappa ([WSL](https://www.wsl.ch/en/staff/zappa/)) and Prof. Dr. Oliver Schilling ([Eawag](https://www.eawag.ch/en/about-us/portrait/organisation/staff/profile/oliver-schilling/show/) and [University of Basel](https://duw.unibas.ch/en/persons/oliver-schilling/)).

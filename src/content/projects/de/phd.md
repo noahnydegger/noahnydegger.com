@@ -15,5 +15,3 @@ Hochwasser, Trockenheit und Biodiversitätsverlust stellen die Schweizer Landwir
 ## Hydrologische Modellierung
 
 Ich arbeite mit DROP (Deep Runoff Prediction and Propagation), einem Deep-Learning-Modell zur Abflusssimulation, um das Potenzial für den Wasserrückhalt in der Schweiz zu untersuchen.
-
-Betreut von Dr. Massimiliano Zappa ([WSL](https://www.wsl.ch/de/mitarbeitende/zappa/)) und Prof. Dr. Oliver Schilling ([Eawag](https://www.eawag.ch/de/ueber-uns/portraet/organisation/mitarbeitende/profile/oliver-schilling/show/) und [Universität Basel](https://duw.unibas.ch/de/personen/oliver-schilling/)).

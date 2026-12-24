@@ -1,3 +1,5 @@
+import { profile } from './profile';
+
 // CV entries. Newest first within each section. `en` and `de` hold the translated text.
 // `when` is plain text, or { en, de } if it contains month names.
 
@@ -13,7 +15,7 @@ export type CvEntry = {
 export const research: CvEntry[] = [
   {
     when: { en: 'Oct 2026 –', de: 'Okt. 2026 –' },
-    title: { en: 'PhD in hydrology and agricultural water management', de: 'Doktorat in Hydrologie und landwirtschaftlichem Wassermanagement' },
+    title: profile.role,
     place: { en: 'WSL and Eawag, affiliated with the University of Basel', de: 'WSL und Eawag, angegliedert an die Universität Basel' },
   },
   {
